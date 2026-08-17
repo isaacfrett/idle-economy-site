@@ -1,0 +1,168 @@
+/* idleeconomy.app
+   The game's own palette, out of App/Sources/Iso.swift — Village era. Nothing
+   here is a framework and nothing is built; it is three static pages. */
+
+:root {
+  --card:   #FBF4E4;
+  --sunk:   #E7DAC1;
+  --line:   #D9C9AC;
+  --ink:    #3A2C1C;
+  --dim:    #8A7458;
+  --grass:  #A8C979;
+  --grassD: #7FA455;
+  --roof:   #C86B4E;
+  --roofD:  #A5523A;
+  --glass:  #F6DC95;
+  --warn:   #B87A2E;
+  --ok:     #6E8C4A;
+  --sky:    #D7E7EF;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--card);
+  color: var(--ink);
+  font: 17px/1.65 ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page { max-width: 760px; margin: 0 auto; padding: 0 22px 72px; }
+
+/* The sky the game draws, behind the top of every page. */
+.above {
+  background: linear-gradient(180deg, var(--sky) 0%, var(--card) 100%);
+  border-bottom: 1px solid var(--line);
+}
+
+a { color: var(--roofD); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--ink); }
+
+/* Masthead ---------------------------------------------------------------- */
+
+.masthead {
+  display: flex; align-items: center; gap: 14px;
+  padding: 18px 0 22px; flex-wrap: wrap;
+}
+.mark {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 800; font-size: 17px; color: var(--ink); text-decoration: none;
+}
+.mark img { width: 34px; height: 34px; border-radius: 8px; display: block; }
+.masthead nav { margin-left: auto; display: flex; gap: 18px; font-size: 15px; }
+.masthead nav a { color: var(--dim); text-decoration: none; }
+.masthead nav a:hover, .masthead nav a[aria-current] { color: var(--ink); }
+
+/* Hero -------------------------------------------------------------------- */
+
+.hero { padding: 6px 0 40px; }
+.hero .icon {
+  width: 108px; height: 108px; border-radius: 24px; display: block;
+  box-shadow: 0 6px 20px rgba(58, 44, 28, .18);
+  margin-bottom: 22px;
+}
+h1 {
+  font-size: clamp(34px, 7vw, 50px); line-height: 1.05; margin: 0 0 10px;
+  font-weight: 800; letter-spacing: -0.5px;
+}
+.lede { font-size: clamp(19px, 3.4vw, 23px); margin: 0 0 18px; font-weight: 600; }
+.sub { color: var(--dim); margin: 0 0 26px; max-width: 58ch; }
+.eyebrow {
+  text-transform: uppercase; letter-spacing: 1.1px; font-size: 12px;
+  font-weight: 700; color: var(--dim); margin: 0 0 12px;
+}
+
+.cta-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.cta {
+  display: inline-block; background: var(--roof); color: #FBF4E4;
+  padding: 12px 22px; border-radius: 10px; font-weight: 700; text-decoration: none;
+  box-shadow: 0 3px 0 var(--roofD);
+}
+.cta:hover { background: var(--roofD); color: #FBF4E4; }
+.cta-note { color: var(--dim); font-size: 14px; }
+
+/* Sections ---------------------------------------------------------------- */
+
+section { padding: 30px 0; border-top: 1px solid var(--line); }
+section:first-of-type { border-top: 0; }
+h2 { font-size: 24px; margin: 0 0 12px; font-weight: 800; letter-spacing: -0.2px; }
+h3 { font-size: 17px; margin: 26px 0 6px; font-weight: 700; }
+p { margin: 0 0 14px; }
+p:last-child { margin-bottom: 0; }
+.muted { color: var(--dim); }
+strong { font-weight: 700; }
+
+ul { margin: 0 0 14px; padding-left: 0; list-style: none; }
+li { position: relative; padding-left: 22px; margin-bottom: 8px; }
+li::before {
+  content: ""; position: absolute; left: 2px; top: 0.68em;
+  width: 9px; height: 9px; background: var(--grass);
+  transform: rotate(45deg) skew(-8deg, -8deg); border-radius: 1px;
+}
+
+/* The one-idea panel, made to look like the game's cards. */
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 20px 22px; box-shadow: 0 2px 0 var(--sunk);
+}
+.card.quiet { background: #FFFCF3; }
+
+.chain { display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+         font-weight: 700; margin: 6px 0 4px; }
+.chain span {
+  background: var(--sunk); border: 1px solid var(--line);
+  padding: 4px 11px; border-radius: 999px; font-size: 15px;
+}
+.chain em { color: var(--dim); font-style: normal; font-weight: 400; }
+
+.promises { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.promise {
+  border: 1px solid var(--line); border-radius: 10px; padding: 13px 15px;
+  background: #FFFCF3;
+}
+.promise b { display: block; font-size: 15px; }
+.promise span { color: var(--dim); font-size: 14px; }
+
+/* Screenshots ------------------------------------------------------------- */
+
+.shots { display: flex; gap: 14px; overflow-x: auto; padding: 4px 0 10px; }
+.shots img {
+  width: 208px; border-radius: 16px; border: 1px solid var(--line);
+  box-shadow: 0 4px 14px rgba(58, 44, 28, .14); flex: 0 0 auto;
+}
+
+/* Support / privacy ------------------------------------------------------- */
+
+dl { margin: 0; }
+dt { font-weight: 700; margin-top: 20px; }
+dd { margin: 6px 0 0; color: var(--dim); }
+dd p { margin-bottom: 10px; }
+
+.note {
+  border-left: 3px solid var(--grass); padding: 2px 0 2px 15px;
+  color: var(--dim); margin: 16px 0;
+}
+
+/* Footer ------------------------------------------------------------------ */
+
+footer {
+  border-top: 1px solid var(--line); margin-top: 34px; padding-top: 20px;
+  color: var(--dim); font-size: 14px;
+  display: flex; gap: 18px; flex-wrap: wrap; align-items: center;
+}
+footer nav { display: flex; gap: 16px; margin-left: auto; }
+footer a { color: var(--dim); }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --card: #241C14; --sunk: #33281C; --line: #453626; --ink: #F3E9D6;
+    --dim: #B39F84; --sky: #22303A;
+  }
+  .card.quiet, .promise { background: #2C2218; }
+  .cta { color: #2A2018; }
+  .cta:hover { color: #2A2018; }
+}
